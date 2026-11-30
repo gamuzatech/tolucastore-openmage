@@ -1,2 +1,5 @@
 -s:*
+-f:css/*
+-f:css_secure/*
+-f:js/*
 

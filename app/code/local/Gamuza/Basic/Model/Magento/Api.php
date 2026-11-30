@@ -61,6 +61,7 @@ class Gamuza_Basic_Model_Magento_Api extends Mage_Core_Model_Magento_Api
         );
 
         Mage::app ()->getCacheInstance ()->cleanType ('config');
+
         Mage::dispatchEvent ('adminhtml_cache_refresh_type', array ('type' => 'config'));
 
         return true;
@@ -112,6 +113,10 @@ class Gamuza_Basic_Model_Magento_Api extends Mage_Core_Model_Magento_Api
         Mage::app()->getCacheInstance()->flush();
 
         Mage::dispatchEvent('adminhtml_cache_flush_all');
+
+        Mage::getModel('core/design_package')->cleanMergedJsCss();
+
+        Mage::dispatchEvent('clean_media_cache_after');
 
         return true;
     }

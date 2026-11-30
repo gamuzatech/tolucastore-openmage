@@ -1,4 +1,7 @@
 -s:*
 -f:cache/*
+-f:debug/*
+-f:locks/*
+-f:log/*
 -f:session/*
 
