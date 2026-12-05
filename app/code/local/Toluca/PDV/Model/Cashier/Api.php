@@ -728,6 +728,10 @@ class Toluca_PDV_Model_Cashier_Api extends Mage_Api_Model_Resource_Abstract
                  Mage_Sales_Model_Order::STATE_COMPLETE,
              )));
         }
+        else
+        {
+            $collection->addFieldToFilter ('state', array ('neq' => Mage_Sales_Model_Order::STATE_CANCELED));
+        }
 
         return $collection;
     }
@@ -735,8 +739,11 @@ class Toluca_PDV_Model_Cashier_Api extends Mage_Api_Model_Resource_Abstract
     public function _catchOrderCollection ($cashier, $operator, $history)
     {
         if (!Mage::getStoreConfigFlag (self::XML_PATH_PDV_CASHIER_CATCH_PENDING_ORDERS)
+            /*
             || $cashier->getId () != $this->_defaultCashierId
-            || $operator->getId () != $this->_defaultOperatorId)
+            || $operator->getId () != $this->_defaultOperatorId
+            */
+        )
         {
             return -1;
         }
