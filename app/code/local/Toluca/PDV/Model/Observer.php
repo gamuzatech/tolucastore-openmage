@@ -58,6 +58,8 @@ class Toluca_PDV_Model_Observer
                     'cart' => array(
                         'use_unique_id' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_UNIQUE_ID),
                         'wait_pending_orders' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_WAIT_PENDING_ORDERS),
+                        'use_product_id' => Mage::getStoreConfig (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_ID),
+                        'use_product_okay' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_OKAY),
                     ),
                     'comanda' => array(
                         'catch_pending_orders' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_COMANDA_CATCH_PENDING_ORDERS),

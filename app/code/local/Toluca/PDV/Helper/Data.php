@@ -40,6 +40,12 @@ class Toluca_PDV_Helper_Data extends Mage_Core_Helper_Abstract
 
     const ORDER_STATUS_PENDING = 'pending';
 
+    const BALANCE_TYPE_NONE   = 'none';
+    const BALANCE_TYPE_FILE   = 'file';
+    const BALANCE_TYPE_RAW    = 'raw';
+    const BALANCE_TYPE_SERIAL = 'serial';
+    const BALANCE_TYPE_TCP    = 'tcp';
+
     const CASHIER_STATUS_CLOSED = 0;
     const CASHIER_STATUS_OPENED = 1;
 
@@ -92,22 +98,28 @@ class Toluca_PDV_Helper_Data extends Mage_Core_Helper_Abstract
 
     const XML_PATH_PDV_CART_USE_UNIQUE_ID = 'pdv/cart/use_unique_id';
     const XML_PATH_PDV_CART_WAIT_PENDING_ORDERS = 'pdv/cart/wait_pending_orders';
+    const XML_PATH_PDV_CART_USE_PRODUCT_ID = 'pdv/cart/use_product_id';
+    const XML_PATH_PDV_CART_USE_PRODUCT_OKAY = 'pdv/cart/use_product_okay';
 
     const XML_PATH_PDV_COMANDA_CATCH_PENDING_ORDERS = 'pdv/comanda/catch_pending_orders';
 
     const XML_PATH_PDV_CHECKOUT_WAIT_PENDING_ORDERS = 'pdv/checkout/wait_pending_orders';
+
+    const XML_PATH_PDV_PAYMENT_METHOD_CASHONDELIVERY = 'pdv/payment_method/money';
+
+    const XML_PATH_PDV_PAYMENT_METHOD_ALL = 'pdv/payment_method';
 
     const XML_PATH_PDV_RECEIPT_PAYMENT_METHOD = 'pdv/receipt/payment_method';
 
     const XML_PATH_PDV_SUPERVISOR_ACTIVE   = 'pdv/supervisor/active';
     const XML_PATH_PDV_SUPERVISOR_PASSWORD = 'pdv/supervisor/password';
 
-    const XML_PATH_PDV_PAYMENT_METHOD_CASHONDELIVERY = 'pdv/payment_method/money';
-
-    const XML_PATH_PDV_PAYMENT_METHOD_ALL = 'pdv/payment_method';
-
-    const DESKTOP_SCOPE    = 'desktop';
-    const DESKTOP_SCOPE_ID = -999999;
+    const XML_PATH_PDV_BALANCE_TYPE     = 'pdv/balance/type';
+    const XML_PATH_PDV_BALANCE_DEVICE   = 'pdv/balance/device';
+    const XML_PATH_PDV_BALANCE_IP       = 'pdv/balance/ip';
+    const XML_PATH_PDV_BALANCE_PORT     = 'pdv/balance/port';
+    const XML_PATH_PDV_BALANCE_ATTEMPTS = 'pdv/balance/attempts';
+    const XML_PATH_PDV_BALANCE_TIMEOUT  = 'pdv/balance/timeout';
 
     public function getTotals (Mage_Adminhtml_Block_Widget_Grid $grid)
     {
@@ -157,30 +169,6 @@ class Toluca_PDV_Helper_Data extends Mage_Core_Helper_Abstract
     public function getPrinterName ()
     {
         return $_SERVER ['HTTP_X_PRINTER_NAME'];
-    }
-
-    public function getStoreConfig ($path)
-    {
-        $collection = Mage::getModel ('core/config_data')->getCollection ()
-            ->addFieldToFilter ('scope',    self::DESKTOP_SCOPE)
-            ->addFieldToFilter ('scope_id', self::DESKTOP_SCOPE_ID)
-            ->addFieldToFilter ('path', array ('like' => $path))
-        ;
-
-        if ($collection->getSize () == 1)
-        {
-            return $collection->getFirstItem ()->getValue ();
-        }
-
-        $collection->getSelect ()
-            ->reset (Zend_Db_Select::COLUMNS)
-            ->columns (array (
-                'id'   => 'path',
-                'name' => 'value',
-            ))
-        ;
-
-        return $collection->toOptionHash ();
     }
 
     public function getIncrementId ($cashier, $field, $contents = null)

@@ -22,6 +22,7 @@ class Gamuza_Basic_Model_Catalog_Product_Attribute_Api
         $attributes = Mage::getModel('catalog/product')->getResource()
                 ->loadAllAttributes()
                 ->getSortedAttributes($setId);
+
         $result = [];
 
         foreach ($attributes as $attribute)
@@ -53,6 +54,11 @@ class Gamuza_Basic_Model_Catalog_Product_Attribute_Api
                 );
             }
         }
+
+        usort ($result, function ($a, $b)
+        {
+            return strcasecmp ($a['label'], $b['label']);
+        });
 
         return $result;
     }

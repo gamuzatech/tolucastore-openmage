@@ -28,6 +28,10 @@ class Gamuza_Mobile_Helper_Data extends Mage_Core_Helper_Abstract
     const XML_PATH_GENERAL_STORE_INFORMATION_NAME = 'general/store_information/name';
     const XML_PATH_GENERAL_STORE_INFORMATION_LOGO = 'general/store_information/logo';
 
+    const XML_PATH_PDV_CART_USE_UNIQUE_ID = 'pdv/cart/use_unique_id';
+    const XML_PATH_PDV_CART_USE_PRODUCT_ID = 'pdv/cart/use_product_id';
+    const XML_PATH_PDV_CART_USE_PRODUCT_OKAY = 'pdv/cart/use_product_okay';
+
     const DEFAULT_CUSTOMER_TAXVAT = '02788178824';
 
     public function getRemoteIp ()
