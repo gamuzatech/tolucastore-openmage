@@ -104,6 +104,20 @@ class Toluca_PDV_Block_Adminhtml_Cashier_Draft extends Mage_Adminhtml_Block_Temp
 
     public function getOrderProducts ($cashier, $operator, $history)
     {
+        $resource = Mage::getSingleton ('core/resource');
+        $read = $resource->getConnection ('core_read');
+
+        $select = $read->select ()
+            ->from (
+                array ('ccp1' => $resource->getTableName ('catalog/category_product')),
+                array (
+                    'category_id' => new Zend_Db_Expr ('MIN(category_id)'),
+                    'product_id',
+                )
+            )
+            ->group ('product_id')
+        ;
+
         $collection = $this->_getOrderCollection ($cashier, $operator, $history);
 
         $collection = Mage::getModel ('sales/order_item')->getCollection ()
@@ -112,11 +126,21 @@ class Toluca_PDV_Block_Adminhtml_Cashier_Draft extends Mage_Adminhtml_Block_Temp
         ;
 
         $collection->getSelect ()
+            ->joinLeft (
+                array ('ccp2' => $select),
+                'ccp2.product_id = main_table.product_id',
+                array (
+                    'category_id',
+                )
+            )
             ->columns (array(
                 'product_count'  => 'SUM(qty_invoiced)',
-                'product_amount' => 'SUM(base_row_total)', // BUG: base_row_invoiced is NULL
+                'product_amount' => 'SUM(base_row_invoiced)',
             ))
-            ->group ('sku')
+            ->group ('ccp2.category_id')
+            ->group ('main_table.product_id')
+            ->order ('ccp2.category_id ASC')
+            ->order ('main_table.name ASC')
             ->order ('product_count DESC')
             ->order ('product_amount DESC')
         ;

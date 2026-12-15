@@ -91,15 +91,6 @@ if ($_cashierSequenceId > 0)
         echo sprintf ('%s %s: %s', $orderShipment->getShipmentCount (), $shipmentTitle, $shipmentAmount) . PHP_EOL;
     }
 
-    echo $this->getLineSeparator (Mage::helper ('pdv')->__('Products')) . PHP_EOL;
-
-    foreach ($this->getOrderProducts ($_cashier, $_operator, $_history) as $orderProduct)
-    {
-        $productAmount = Mage::helper ('core')->currency ($orderProduct->getProductAmount (), true, false);
-
-        echo sprintf ('%s %s: %s', intval ($orderProduct->getProductCount ()), $orderProduct->getName (), $productAmount) . PHP_EOL;
-    }
-
     echo $this->getLineSeparator (Mage::helper ('pdv')->__('Categories')) . PHP_EOL;
 
     foreach ($this->getOrderCategories ($_cashier, $_operator, $_history) as $orderProduct)
@@ -107,6 +98,15 @@ if ($_cashierSequenceId > 0)
         $productAmount = Mage::helper ('core')->currency ($orderProduct->getProductAmount (), true, false);
 
         echo sprintf ('%s %s: %s', intval ($orderProduct->getProductCount ()), $orderProduct->getCategoryName (), $productAmount) . PHP_EOL;
+    }
+
+    echo $this->getLineSeparator (Mage::helper ('pdv')->__('Products')) . PHP_EOL;
+
+    foreach ($this->getOrderProducts ($_cashier, $_operator, $_history) as $orderProduct)
+    {
+        $productAmount = Mage::helper ('core')->currency ($orderProduct->getProductAmount (), true, false);
+
+        echo sprintf ('%s %s: %s', intval ($orderProduct->getProductCount ()), $orderProduct->getName (), $productAmount) . PHP_EOL;
     }
 }
 
