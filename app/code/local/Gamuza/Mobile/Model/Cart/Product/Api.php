@@ -344,6 +344,27 @@ class Gamuza_Mobile_Model_Cart_Product_Api extends Gamuza_Mobile_Model_Api_Resou
                 {
                     Mage::throwException($result);
                 }
+
+                if ($quote->getIsSuperMode ())
+                {
+                    $uniqueId = @ $productItem ['unique_id'];
+
+                    if (!empty ($uniqueId))
+                    {
+                        $option = Mage::getModel ('sales/quote_item_option')
+                            ->setCode ('unique_id')
+                            ->setValue ($uniqueId)
+                            ->setItem ($result)
+                            ->setProduct ($result->getProduct ())
+                        ;
+
+                        $result->addOption ($option)
+                            ->setUniqueId ($uniqueId)
+                            ->setIsSuperMode(true)
+                            ->save ()
+                        ;
+                    }
+                }
             }
             catch (Mage_Core_Exception $e)
             {
