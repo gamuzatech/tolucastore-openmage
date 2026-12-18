@@ -241,6 +241,11 @@ trait Gamuza_Mobile_Trait_Api_Resource
                     '%s/store/info/%s',
                     $mediaUrl, Mage::getStoreConfig (Gamuza_Mobile_Helper_Data::XML_PATH_GENERAL_STORE_INFORMATION_LOGO)
                 ),
+                '_pdv_cart_use_unique_id' => Mage::getStoreConfigFlag (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_CART_USE_UNIQUE_ID),
+                '_pdv_cart_use_product_id' => Mage::getStoreConfig (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_ID),
+                '_pdv_cart_use_product_okay' => Mage::getStoreConfigFlag (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_OKAY),
+                '_pdv_comanda_enable_show_customer' => Mage::getStoreConfigFlag (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_COMANDA_ENABLE_SHOW_CUSTOMER),
+                '_pdv_comanda_use_unique_id' => Mage::getStoreConfigFlag (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_COMANDA_USE_UNIQUE_ID),
             ),
         );
 

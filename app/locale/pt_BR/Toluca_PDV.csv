@@ -104,6 +104,9 @@
 "Allow Negative Flow","Permitir Fluxo Negativo"
 "Allow Broken Flow","Permitir Fluxo Quebrado"
 "Use Unique ID","Usar ID Único"
+"Use Product ID","Usar ID Produto"
+"Use Product OKAY","Usar OKAY Produto"
+"Enable Show Customer","Ativar Exibição do Cliente"
 "Draft","Rascunho"
 "Kitchen","Cozinha"
 "Item ID","ID Item"
@@ -113,4 +116,6 @@
 "Messenger","Mensageiro"
 "SiTef Pinpad Cashier","SiTef Pinpad Caixa"
 "SiTef Pinpad Customer","SiTef Pinpad Cliente"
+"Attempts","Tentativas"
+"Cannot open device %s","Não foi possível abrir o dispositivo %s"
 

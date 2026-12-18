@@ -56,11 +56,15 @@ class Toluca_PDV_Model_Observer
                         'validate_remote_ip'   => Mage::getStoreConfigFlag (self::XML_PATH_PDV_CASHIER_VALIDATE_REMOTE_IP),
                     ),
                     'cart' => array(
-                        'use_unique_id' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_UNIQUE_ID),
                         'wait_pending_orders' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_WAIT_PENDING_ORDERS),
+                        'use_unique_id' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_UNIQUE_ID),
+                        'use_product_id' => Mage::getStoreConfig (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_ID),
+                        'use_product_okay' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_OKAY),
                     ),
                     'comanda' => array(
                         'catch_pending_orders' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_COMANDA_CATCH_PENDING_ORDERS),
+                        'enable_show_customer' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_COMANDA_ENABLE_SHOW_CUSTOMER),
+                        'use_unique_id' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_COMANDA_USE_UNIQUE_ID),
                     ),
                     'checkout' => array(
                         'wait_pending_orders' => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_CHECKOUT_WAIT_PENDING_ORDERS),

@@ -9,9 +9,6 @@ class Gamuza_Mobile_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 {
     use Gamuza_Mobile_Trait_Api_Resource;
 
-    const DESKTOP_SCOPE    = 'desktop';
-    const DESKTOP_SCOPE_ID = -999999;
-
     const PRICE_TYPE_FIXED = 'fixed';
 
     protected $_attributeCodes = array (
@@ -90,16 +87,11 @@ class Gamuza_Mobile_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
         ;
         */
 
-        $collection = Mage::getModel ('core/config_data')->getCollection ()
-            ->addFieldToFilter ('scope',    self::DESKTOP_SCOPE)
-            ->addFieldToFilter ('scope_id', self::DESKTOP_SCOPE_ID)
-            ->addFieldToFilter ('path',  array ('eq' => 'pdv.use_product_id'))
-            ->addFieldToFilter ('value', array ('notnull' => true))
-        ;
+        $this->_pdvCartUseProductId = Mage::getStoreConfig (Gamuza_Mobile_Helper_Data::XML_PATH_PDV_CART_USE_PRODUCT_ID);
 
-        foreach ($collection as $item)
+        if (!empty ($this->_pdvCartUseProductId))
         {
-            $this->_attributeCodes [] = $item->getValue ();
+            $this->_attributeCodes [] = $this->_pdvCartUseProductId;
         }
     }
 

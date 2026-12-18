@@ -242,24 +242,42 @@
                     <show_in_website>1</show_in_website>
                     <show_in_store>1</show_in_store>
                     <fields>
-                        <use_unique_id translate="label" module="pdv">
-                            <label>Use Unique ID</label>
+                        <wait_pending_orders translate="label" module="pdv">
+                            <label>Wait Pending Orders</label>
                             <frontend_type>select</frontend_type>
                             <source_model>adminhtml/system_config_source_yesno</source_model>
                             <sort_order>0</sort_order>
                             <show_in_default>1</show_in_default>
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
-                        </use_unique_id>
-                        <wait_pending_orders translate="label" module="pdv">
-                            <label>Wait Pending Orders</label>
+                        </wait_pending_orders>
+                        <use_unique_id translate="label" module="pdv">
+                            <label>Use Unique ID</label>
                             <frontend_type>select</frontend_type>
                             <source_model>adminhtml/system_config_source_yesno</source_model>
                             <sort_order>10</sort_order>
                             <show_in_default>1</show_in_default>
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
-                        </wait_pending_orders>
+                        </use_unique_id>
+                        <use_product_id translate="label" module="pdv">
+                            <label>Use Product ID</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>pdv/adminhtml_system_config_source_attribute_product_id</source_model>
+                            <sort_order>20</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </use_product_id>
+                        <use_product_okay translate="label" module="pdv">
+                            <label>Use Product OKAY</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>30</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </use_product_okay>
                     </fields>
                 </cart>
                 <comanda translate="label" module="pdv">
@@ -279,6 +297,24 @@
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </catch_pending_orders>
+                        <enable_show_customer translate="label" module="pdv">
+                            <label>Enable Show Customer</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>10</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </enable_show_customer>
+                        <use_unique_id translate="label" module="pdv">
+                            <label>Use Unique ID</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>20</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </use_unique_id>
                     </fields>
                 </comanda>
                 <checkout translate="label" module="pdv">
@@ -464,6 +500,80 @@
                         </password>
                     </fields>
                 </supervisor>
+                <balance translate="label" module="pdv">
+                    <label>Balance</label>
+                    <frontend_type>text</frontend_type>
+                    <sort_order>80</sort_order>
+                    <show_in_default>1</show_in_default>
+                    <show_in_website>1</show_in_website>
+                    <show_in_store>1</show_in_store>
+                    <fields>
+                        <type translate="label" module="pdv">
+                            <label>Type</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>pdv/adminhtml_system_config_source_balance_type</source_model>
+                            <sort_order>0</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </type>
+                        <device translate="label" module="pdv">
+                            <label>Device</label>
+                            <frontend_type>text</frontend_type>
+                            <sort_order>10</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <type>serial</type>
+                            </depends>
+                        </device>
+                        <ip translate="label" module="pdv">
+                            <label>IP</label>
+                            <frontend_type>text</frontend_type>
+                            <sort_order>20</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <type>tcp</type>
+                            </depends>
+                        </ip>
+                        <port translate="label" module="pdv">
+                            <label>Port</label>
+                            <frontend_type>text</frontend_type>
+                            <sort_order>30</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <type>tcp</type>
+                            </depends>
+                        </port>
+                        <attempts translate="label" module="pdv">
+                            <label>Attempts</label>
+                            <frontend_type>text</frontend_type>
+                            <sort_order>40</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <type>tcp</type>
+                            </depends>
+                        </attempts>
+                        <timeout translate="label" module="pdv">
+                            <label>Timeout</label>
+                            <frontend_type>text</frontend_type>
+                            <sort_order>50</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <type>tcp</type>
+                            </depends>
+                        </timeout>
+                    </fields>
+                </balance>
             </groups>
         </pdv>
     </sections>
