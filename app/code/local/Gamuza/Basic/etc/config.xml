@@ -1207,6 +1207,7 @@
             <freeshipping>
                 <active>0</active>
                 <free_shipping_subtotal>1000000000</free_shipping_subtotal>
+                <model>basic/shipping_carrier_freeshipping</model>
             </freeshipping>
         </carriers>
         <payment>

@@ -117,6 +117,14 @@
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </country_code>
+                        <free_shipping translate="label" module="basic">
+                            <label>Free Shipping</label>
+                            <frontend_type>label</frontend_type>
+                            <sort_order>8</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </free_shipping>
                     </fields>
                 </store_information>
             </groups>
