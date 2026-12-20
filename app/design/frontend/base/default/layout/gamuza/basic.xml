@@ -94,6 +94,13 @@
                 <params />
             </action>
 
+            <action method="addLinkRel">
+                <rel>manifest</rel>
+                <href>/basic/pwa/manifest/</href>
+            </action>
+
+            <block type="basic/page_html_head" name="pwa_manifest" template="gamuza/basic/page/html/pwamanifest.phtml"/>
+
             <!--
             /**
              * Open Graph Sharing Debugger

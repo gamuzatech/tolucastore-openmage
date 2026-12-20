@@ -774,6 +774,17 @@
             </product>
         </basic>
     </global>
+    <frontend>
+        <routers>
+            <basic>
+                <use>standard</use>
+                <args>
+                    <module>Gamuza_Basic</module>
+                    <frontName>basic</frontName>
+                </args>
+            </basic>
+        </routers>
+    </frontend>
     <admin>
         <routers>
             <adminhtml>

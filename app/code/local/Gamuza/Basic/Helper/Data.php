@@ -142,6 +142,7 @@ class Gamuza_Basic_Helper_Data extends Mage_Core_Helper_Abstract
     const XML_PATH_GENERAL_STORE_INFORMATION_HOURS   = 'general/store_information/hours';
 
     const XML_PATH_GENERAL_STORE_INFORMATION_FREE_SHIPPING = 'general/store_information/free_shipping';
+    const XML_PATH_GENERAL_STORE_INFORMATION_SHORT_DESCRIPTION = 'general/store_information/short_description';
 
     const XML_PATH_CATALOG_FRONTEND_LIST_RANDOM = 'catalog/frontend/list_random';
 
