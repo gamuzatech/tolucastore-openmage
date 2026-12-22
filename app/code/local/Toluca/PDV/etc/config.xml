@@ -213,6 +213,14 @@
                 </observers>
             </brazil_nfce_api_draft_before>
             <!-- Gamuza_Mobile -->
+            <gamuza_mobile_cart_order_api_create_after>
+                <observers>
+                    <toluca_pdv_cart_order_api_create_after>
+                        <class>brazil/observer</class>
+                        <method>mobileCartOrderApiCreateAfter</method>
+                    </toluca_pdv_cart_order_api_create_after>
+                </observers>
+            </gamuza_mobile_cart_order_api_create_after>
             <mobile_order_api_draft_before>
                 <observers>
                     <pdv_mobile_order_api_draft_before>

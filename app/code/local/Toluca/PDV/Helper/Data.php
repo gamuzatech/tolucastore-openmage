@@ -112,6 +112,7 @@ class Toluca_PDV_Helper_Data extends Mage_Core_Helper_Abstract
     const XML_PATH_PDV_PAYMENT_METHOD_ALL = 'pdv/payment_method';
 
     const XML_PATH_PDV_RECEIPT_PAYMENT_METHOD = 'pdv/receipt/payment_method';
+    const XML_PATH_PDV_RECEIPT_TOTAL_PERCENTAGE = 'pdv/receipt/total_percentage';
 
     const XML_PATH_PDV_SUPERVISOR_ACTIVE   = 'pdv/supervisor/active';
     const XML_PATH_PDV_SUPERVISOR_PASSWORD = 'pdv/supervisor/password';

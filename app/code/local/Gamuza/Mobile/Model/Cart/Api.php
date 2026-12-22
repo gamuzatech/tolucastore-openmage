@@ -302,6 +302,8 @@ class Gamuza_Mobile_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
             );
         }
 
+        Mage::dispatchEvent ('gamuza_mobile_cart_order_api_create_after', array ('order' => $order, 'result' => & $result));
+
         return $result;
     }
 

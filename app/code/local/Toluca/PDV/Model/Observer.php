@@ -71,6 +71,7 @@ class Toluca_PDV_Model_Observer
                     ),
                     'receipt' => array(
                         'payment_method' => strlen ($receiptPaymentMethod) > 0 ? explode (',', $receiptPaymentMethod) : array (),
+                        'total_percentage' => Mage::getStoreConfigAsFloat (Toluca_PDV_Helper_Data::XML_PATH_PDV_RECEIPT_TOTAL_PERCENTAGE),
                     ),
                     'supervisor' => array(
                         'active'   => Mage::getStoreConfigFlag (Toluca_PDV_Helper_Data::XML_PATH_PDV_SUPERVISOR_ACTIVE),
@@ -442,6 +443,96 @@ class Toluca_PDV_Model_Observer
         {
             $apiUser->getResource()->save($apiUser->setIsSystem(true));
         }
+    }
+
+    public function mobileCartOrderApiCreateAfter (Varien_Event_Observer $observer)
+    {
+        $event = $observer->getEvent ();
+        $order = $event->getOrder ();
+        $result = $event->getResult ();
+
+        if (!Mage::helper ('core')->isModuleEnabled ('Gamuza_Brazil'))
+        {
+            return $this;
+        }
+
+        $paymentMethod   = Mage::getStoreConfig (Toluca_PDV_Helper_Data::XML_PATH_PDV_RECEIPT_PAYMENT_METHOD);
+        $totalPercentage = Mage::getStoreConfigAsFloat (Toluca_PDV_Helper_Data::XML_PATH_PDV_RECEIPT_TOTAL_PERCENTAGE);
+
+        $paymentMethod = array_map ('trim', explode (',', $paymentMethod));
+
+        if (empty ($paymentMethod) || $totalPercentage <= 0)
+        {
+            return $this;
+        }
+
+        $orderPaymentTable = Mage::getSingleton ('core/resource')->getTableName ('sales/order_payment');
+
+        $timezone = new DateTimeZone (
+            Mage::getStoreConfig (Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE)
+        );
+
+        $from = new DateTime ('first day of this month 00:00:00', $timezone);
+        $to   = new DateTime ('first day of next month 00:00:00', $timezone);
+
+        $utc = new DateTimeZone ('UTC');
+
+        $from->setTimezone ($utc);
+        $to->setTimezone ($utc);
+
+        $collection = Mage::getModel ('sales/order')->getCollection ();
+
+        $collection->getSelect ()
+            ->joinInner (
+                array ('sfop' => $orderPaymentTable),
+                'sfop.parent_id = main_table.entity_id',
+                array (
+                    'payment_method' => 'method',
+                )
+            )
+            ->where ('sfop.method IN (?)', $paymentMethod)
+            ->where ('main_table.created_at >= ?', $from->format ('Y-m-d H:i:s'))
+            ->where ('main_table.created_at < ?', $to->format ('Y-m-d H:i:s'))
+            ->reset (Zend_Db_Select::COLUMNS)
+            ->columns (array (
+                'sum_grand_total' => 'SUM(base_grand_total)',
+            ))
+        ;
+
+        $orderAmount = floatval ($collection->getFirstItem ()->getData ('sum_grand_total'));
+
+        $collection = Mage::getModel ('brazil/nfce')->getCollection ()
+            ->addOrderInfo ()
+            ->addFieldToFilter ('status', Gamuza_Brazil_Helper_Data::NFE_STATUS_AUTHORIZED)
+        ;
+
+        $collection->getSelect ()
+            ->joinInner (
+                array ('sfop' => $orderPaymentTable),
+                'sfop.parent_id = main_table.order_id',
+                array (
+                    'payment_method' => 'method',
+                )
+            )
+            ->where ('sfop.method IN (?)', $paymentMethod)
+            ->where ('main_table.created_at >= ?', $from->format ('Y-m-d H:i:s'))
+            ->where ('main_table.created_at < ?', $to->format ('Y-m-d H:i:s'))
+            ->reset (Zend_Db_Select::COLUMNS)
+            ->columns (array (
+                'sum_grand_total' => 'SUM(base_grand_total)',
+            ))
+        ;
+
+        $totalAmount = floatval ($collection->getFirstItem ()->getData ('sum_grand_total'));
+
+        $result ['brazil_nfce'] = array(
+            'order_amount' => $orderAmount,
+            'total_amount' => $totalAmount,
+            'total_percentage' => $orderAmount > 0 && $totalAmount > 0
+                ? ($totalAmount / $orderAmount) * 100 : 0.00,
+        );
+
+        $event->setResult ($result);
     }
 
     public function mobileOrderApiDraftBefore ($observer)
