@@ -57,6 +57,9 @@ class Gamuza_Brazil_Helper_Data extends Mage_Core_Helper_Abstract
     const NFE_CERTIFICATE_A3_MIDDLEWARE_SAFENET = 'safenet';
     const NFE_CERTIFICATE_A3_MIDDLEWARE_SOFTHSM = 'softhsm';
 
+    const NFE_CERTIFICATE_A3_OPENSSL_ENGINE   = 'engine';
+    const NFE_CERTIFICATE_A3_OPENSSL_PROVIDER = 'provider';
+
     const NFE_VERSION_3_10 = '3.10';
     const NFE_VERSION_4_00 = '4.00';
 
@@ -212,6 +215,7 @@ class Gamuza_Brazil_Helper_Data extends Mage_Core_Helper_Abstract
     const XML_PATH_BRAZIL_CERTIFICATE_SERIAL   = 'brazil/certificate/serial';
     const XML_PATH_BRAZIL_CERTIFICATE_CACHE    = 'brazil/certificate/cache';
     const XML_PATH_BRAZIL_CERTIFICATE_MIDDLEWARE    = 'brazil/certificate/middleware';
+    const XML_PATH_BRAZIL_CERTIFICATE_OPENSSL       = 'brazil/certificate/openssl';
     const XML_PATH_BRAZIL_CERTIFICATE_DAYS_VALIDATE = 'brazil/certificate/days_validate';
 
     const XML_PATH_BRAZIL_CSC_ID   = 'brazil/csc/id';

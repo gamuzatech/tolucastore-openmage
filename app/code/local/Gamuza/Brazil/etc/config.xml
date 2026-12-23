@@ -294,6 +294,8 @@
             </city>
             <certificate>
                 <cache>1</cache>
+                <middleware>default</middleware>
+                <openssl>provider</openssl>
                 <days_validate>14</days_validate>
             </certificate>
             <setting>
